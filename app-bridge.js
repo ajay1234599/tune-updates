@@ -5,7 +5,7 @@
 (() => {
   const native = window.webkit.messageHandlers;
   const E = window.TuneEngine;
-  const LOOKAHEAD = 15; // songs pre-resolved and handed to iOS so playback continues while locked
+  const LOOKAHEAD = 25; // songs pre-resolved and handed to iOS so playback continues while locked (e.g. in the car)
 
   // ---- networking: route the engine's requests through URLSession (no CORS limits) ----
   const toB64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
